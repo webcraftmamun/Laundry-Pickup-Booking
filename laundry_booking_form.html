@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laundry Pickup Booking Form</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+      .header {
+        background: linear-gradient(135deg, #2193b0, #6dd5ed);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+      .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+      .form-container {
+        padding: 40px;
+      }
+      .form-section {
+        margin-bottom: 35px;
+      }
+      .form-section h3 {
+        color: #2c3e50;
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #ecf0f1;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #34495e;
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+      }
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .subscription-type-section {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+      .subscription-option {
+        display: flex;
+        align-items: center;
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .subscription-option:hover {
+        border-color: #3498db;
+        transform: translateY(-1px);
+      }
+      .subscription-option.selected {
+        border-color: #3498db;
+        background: #f0f8ff;
+      }
+      .subscription-option input[type="radio"] {
+        width: auto;
+        margin: 0;
+        margin-right: 15px;
+      }
+      .weight-tier-section {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+      .tier-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .tier-option:hover {
+        border-color: #3498db;
+        transform: translateY(-1px);
+      }
+      .tier-option input[type="radio"] {
+        width: auto;
+        margin: 0;
+      }
+      .customization-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .customization-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+      }
+      .customization-item input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+      }
+      .price-breakdown {
+        background: #2c3e50;
+        color: white;
+        padding: 25px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+      .price-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        padding: 5px 0;
+      }
+      .price-row.total {
+        border-top: 2px solid #34495e;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-top: 15px;
+        padding-top: 15px;
+      }
+      .disclaimer {
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        color: #856404;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        font-weight: bold;
+      }
+      .submit-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .hidden {
+        display: none;
+      }
+      @media (max-width: 768px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .customization-grid {
+          grid-template-columns: 1fr;
+        }
+        .header h1 {
+          font-size: 2rem;
+        }
+        .form-container {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Laundry Pickup Booking Form</h1>
+      </div>
+      <div class="form-container">
+        <form id="bookingForm">
+          <!-- Basic Information -->
+          <div class="form-section">
+            <h3>Basic Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required />
+            </div>
+          </div>
+          <!-- Suburb Selection with Zone -->
+          <div class="form-section">
+            <h3>Service Area</h3>
+            <div class="form-group">
+              <label for="suburb">Select Your Suburb *</label>
+              <select id="suburb" name="suburb" required>
+                <option value="">Choose your suburb...</option>
+                <optgroup label="RED SUBURBS AREA (+$24.99/week)">
+                  <option value="Palm Beach" data-zone="red">Palm Beach</option>
+                  <option value="Avalon" data-zone="red">Avalon</option>
+                  <option value="Bilgola" data-zone="red">Bilgola</option>
+                  <option value="Church Point" data-zone="red">
+                    Church Point
+                  </option>
+                  <option value="Terrey Hills" data-zone="red">
+                    Terrey Hills
+                  </option>
+                  <option value="Duffys Forest" data-zone="red">
+                    Duffys Forest
+                  </option>
+                  <option value="St Ives Chase" data-zone="red">
+                    St Ives Chase
+                  </option>
+                  <option value="St Ives" data-zone="red">St Ives</option>
+                  <option value="Gordon" data-zone="red">Gordon</option>
+                  <option value="Pymble" data-zone="red">Pymble</option>
+                  <option value="East Killara" data-zone="red">
+                    East Killara
+                  </option>
+                  <option value="East Lindfield" data-zone="red">
+                    East Lindfield
+                  </option>
+                  <option value="Lindfield" data-zone="red">Lindfield</option>
+                  <option value="Killara" data-zone="red">Killara</option>
+                  <option value="Roseville Chase" data-zone="red">
+                    Roseville Chase
+                  </option>
+                  <option value="Roseville" data-zone="red">Roseville</option>
+                  <option value="Castle Cove" data-zone="red">
+                    Castle Cove
+                  </option>
+                  <option value="Chatswood" data-zone="red">Chatswood</option>
+                  <option value="Chatswood West" data-zone="red">
+                    Chatswood West
+                  </option>
+                  <option value="North Willoughby" data-zone="red">
+                    North Willoughby
+                  </option>
+                  <option value="Willoughby East" data-zone="red">
+                    Willoughby East
+                  </option>
+                  <option value="Willoughby" data-zone="red">Willoughby</option>
+                  <option value="Castlecrag" data-zone="red">Castlecrag</option>
+                  <option value="Middle Cove" data-zone="red">
+                    Middle Cove
+                  </option>
+                  <option value="Artarmon" data-zone="red">Artarmon</option>
+                  <option value="Crows Nest" data-zone="red">Crows Nest</option>
+                  <option value="North Sydney" data-zone="red">
+                    North Sydney
+                  </option>
+                  <option value="St Leonards" data-zone="red">
+                    St Leonards
+                  </option>
+                  <option value="Kirribilli" data-zone="red">Kirribilli</option>
+                  <option value="Wollstonecraft" data-zone="red">
+                    Wollstonecraft
+                  </option>
+                  <option value="McMahons Point" data-zone="red">
+                    McMahons Point
+                  </option>
+                  <option value="Waverton" data-zone="red">Waverton</option>
+                  <option value="Milsons Point" data-zone="red">
+                    Milsons Point
+                  </option>
+                  <option value="Northbridge" data-zone="red">
+                    Northbridge
+                  </option>
+                  <option value="Cammeray" data-zone="red">Cammeray</option>
+                  <option value="Naremburn" data-zone="red">Naremburn</option>
+                  <option value="Neutral Bay" data-zone="red">
+                    Neutral Bay
+                  </option>
+                  <option value="Cremorne" data-zone="red">Cremorne</option>
+                  <option value="Mosman" data-zone="red">Mosman</option>
+                  <option value="Cremorne Point" data-zone="red">
+                    Cremorne Point
+                  </option>
+                  <option value="Kurraba Point" data-zone="red">
+                    Kurraba Point
+                  </option>
+                  <option value="Lavender Bay" data-zone="red">
+                    Lavender Bay
+                  </option>
+                </optgroup>
+                <optgroup label="BLUE SUBURBS AREA (+$14.99/week)">
+                  <option value="Newport" data-zone="blue">Newport</option>
+                  <option value="Bayview" data-zone="blue">Bayview</option>
+                  <option value="Ingleside" data-zone="blue">Ingleside</option>
+                  <option value="Oxford Falls" data-zone="blue">
+                    Oxford Falls
+                  </option>
+                  <option value="Belrose" data-zone="blue">Belrose</option>
+                  <option value="Davidson" data-zone="blue">Davidson</option>
+                  <option value="Clontarf" data-zone="blue">Clontarf</option>
+                  <option value="Seaforth" data-zone="blue">Seaforth</option>
+                  <option value="Frenchs Forest" data-zone="blue">
+                    Frenchs Forest
+                  </option>
+                  <option value="Killarney Heights" data-zone="blue">
+                    Killarney Heights
+                  </option>
+                  <option value="Forestville" data-zone="blue">
+                    Forestville
+                  </option>
+                </optgroup>
+                <optgroup label="GREEN SUBURBS AREA (No extra charge)">
+                  <option value="Mona Vale" data-zone="green">Mona Vale</option>
+                  <option value="Warriewood" data-zone="green">
+                    Warriewood
+                  </option>
+                  <option value="Narrabeen" data-zone="green">Narrabeen</option>
+                  <option value="North Narrabeen" data-zone="green">
+                    North Narrabeen
+                  </option>
+                  <option value="Elanora Heights" data-zone="green">
+                    Elanora Heights
+                  </option>
+                  <option value="Cromer" data-zone="green">Cromer</option>
+                  <option value="Collaroy" data-zone="green">Collaroy</option>
+                  <option value="Dee Why" data-zone="green">Dee Why</option>
+                  <option value="Narraweena" data-zone="green">
+                    Narraweena
+                  </option>
+                  <option value="Balgowlah Heights" data-zone="green">
+                    Balgowlah Heights
+                  </option>
+                  <option value="Balgowlah" data-zone="green">Balgowlah</option>
+                  <option value="Brookvale" data-zone="green">Brookvale</option>
+                  <option value="Manly Vale" data-zone="green">
+                    Manly Vale
+                  </option>
+                  <option value="Manly" data-zone="green">Manly</option>
+                  <option value="North Manly" data-zone="green">
+                    North Manly
+                  </option>
+                  <option value="Fairlight" data-zone="green">Fairlight</option>
+                  <option value="Freshwater" data-zone="green">
+                    Freshwater
+                  </option>
+                  <option value="Queenscliff" data-zone="green">
+                    Queenscliff
+                  </option>
+                  <option value="North Curl Curl" data-zone="green">
+                    North Curl Curl
+                  </option>
+                  <option value="Curl Curl" data-zone="green">Curl Curl</option>
+                  <option value="North Balgowlah" data-zone="green">
+                    North Balgowlah
+                  </option>
+                  <option value="Allambie Heights" data-zone="green">
+                    Allambie Heights
+                  </option>
+                  <option value="Beacon Hill" data-zone="green">
+                    Beacon Hill
+                  </option>
+                </optgroup>
+              </select>
+            </div>
+            <!-- Pickup & Delivery Schedule -->
+            <div class="form-group">
+              <label for="pickupSchedule"
+                >Your Pickup & Delivery Schedule *</label
+              >
+              <input
+                type="text"
+                id="pickupSchedule"
+                name="pickupSchedule"
+                readonly
+                style="background-color: #f8f9fa"
+                placeholder="Schedule will appear when you select your suburb"
+              />
+            </div>
+          </div>
+          <!-- Subscription Type Selection -->
+          <div class="form-section">
+            <h3>Select Your Subscription Type</h3>
+            <div class="subscription-type-section">
+              <div class="subscription-option">
+                <input
+                  type="radio"
+                  id="weeklySubscription"
+                  name="subscriptionType"
+                  value="weekly"
+                  checked
+                />
+                <label
+                  for="weeklySubscription"
+                  style="margin: 0; cursor: pointer"
+                >
+                  <strong>Weekly Subscription</strong><br />
+                  <small
+                    >Regular weekly laundry service with discounted rates</small
+                  >
+                </label>
+              </div>
+              <div class="subscription-option">
+                <input
+                  type="radio"
+                  id="oneTimeSubscription"
+                  name="subscriptionType"
+                  value="onetime"
+                />
+                <label
+                  for="oneTimeSubscription"
+                  style="margin: 0; cursor: pointer"
+                >
+                  <strong>One Time Subscription</strong><br />
+                  <small
+                    >One-time laundry service without ongoing commitment</small
+                  >
+                </label>
+              </div>
+            </div>
+          </div>
+          <!-- Weekly Subscription Packages -->
+          <div class="form-section" id="weeklyPackages">
+            <h3>Weekly Subscription</h3>
+            <div class="weight-tier-section">
+              <div class="form-group">
+                <label>Select Your Weight Tier *</label>
+                <div class="tier-option">
+                  <div>
+                    <input
+                      type="radio"
+                      id="tier10kg"
+                      name="weightTier"
+                      value="10kg"
+                      data-base-price="49.99"
+                      data-gst-inclusive-price="54.99"
+                    />
+                    <label
+                      for="tier10kg"
+                      style="display: inline; margin-left: 10px"
+                    >
+                      <strong>10kg Weekly Subscription - $54.99/week</strong
+                      ><br />
+                      <small>$5.49 per kg (GST inclusive)</small>
+                    </label>
+                  </div>
+                </div>
+                <div class="tier-option">
+                  <div>
+                    <input
+                      type="radio"
+                      id="tier15kg"
+                      name="weightTier"
+                      value="15kg"
+                      data-base-price="72.99"
+                      data-gst-inclusive-price="80.29"
+                    />
+                    <label
+                      for="tier15kg"
+                      style="display: inline; margin-left: 10px"
+                    >
+                      <strong>15kg Weekly Subscription - $80.29/week</strong
+                      ><br />
+                      <small>$5.35 per kg (GST inclusive)</small>
+                    </label>
+                  </div>
+                </div>
+                <div class="tier-option">
+                  <div>
+                    <input
+                      type="radio"
+                      id="tier20kg"
+                      name="weightTier"
+                      value="20kg"
+                      data-base-price="89.99"
+                      data-gst-inclusive-price="98.99"
+                    />
+                    <label
+                      for="tier20kg"
+                      style="display: inline; margin-left: 10px"
+                    >
+                      <strong>20kg Weekly Subscription - $98.99/week</strong
+                      ><br />
+                      <small>$4.95 per kg (GST inclusive)</small>
+                    </label>
+                  </div>
+                </div>
+                <div class="tier-option">
+                  <div>
+                    <input
+                      type="radio"
+                      id="tier25kg"
+                      name="weightTier"
+                      value="25kg"
+                      data-base-price="104.99"
+                      data-gst-inclusive-price="115.49"
+                    />
+                    <label
+                      for="tier25kg"
+                      style="display: inline; margin-left: 10px"
+                    >
+                      <strong>25kg Weekly Subscription - $115.49/week</strong
+                      ><br />
+                      <small>$4.62 per kg (GST inclusive)</small>
+                    </label>
+                  </div>
+                </div>
+                <div class="tier-option">
+                  <div>
+                    <input
+                      type="radio"
+                      id="tier30kg"
+                      name="weightTier"
+                      value="30kg"
+                      data-base-price="122.99"
+                      data-gst-inclusive-price="135.29"
+                    />
+                    <label
+                      for="tier30kg"
+                      style="display: inline; margin-left: 10px"
+                    >
+                      <strong>30kg Weekly Subscription - $135.29/week</strong
+                      ><br />
+                      <small>$4.51 per kg (GST inclusive)</small>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- One Time Subscription Packages -->
+          <div class="form-section hidden" id="oneTimePackages">
+            <h3>One Time Subscription</h3>
+            <div class="weight-tier-section">
+              <div class="form-group">
+                <label>Select Your Package *</label>
+                <div class="tier-option">
+                  <div>
+                    <input
+                      type="radio"
+                      id="onetime10kg"
+                      name="weightTier"
+                      value="10kg-onetime"
+                      data-base-price="68.63"
+                      data-gst-inclusive-price="68.63"
+                    />
+                    <label
+                      for="onetime10kg"
+                      style="display: inline; margin-left: 10px"
+                    >
+                      <strong>10kg One Time Package - $68.63</strong><br />
+                      <small>$6.86 per kg (GST inclusive)</small>
+                    </label>
+                  </div>
+                </div>
+                <div class="tier-option">
+                  <div>
+                    <input
+                      type="radio"
+                      id="onetime15kg"
+                      name="weightTier"
+                      value="15kg-onetime"
+                      data-base-price="100.31"
+                      data-gst-inclusive-price="100.31"
+                    />
+                    <label
+                      for="onetime15kg"
+                      style="display: inline; margin-left: 10px"
+                    >
+                      <strong>15kg One Time Package - $100.31</strong><br />
+                      <small>$6.69 per kg (GST inclusive)</small>
+                    </label>
+                  </div>
+                </div>
+                <div class="tier-option">
+                  <div>
+                    <input
+                      type="radio"
+                      id="onetime20kg"
+                      name="weightTier"
+                      value="20kg-onetime"
+                      data-base-price="123.75"
+                      data-gst-inclusive-price="123.75"
+                    />
+                    <label
+                      for="onetime20kg"
+                      style="display: inline; margin-left: 10px"
+                    >
+                      <strong>20kg One Time Package - $123.75</strong><br />
+                      <small>$6.19 per kg (GST inclusive)</small>
+                    </label>
+                  </div>
+                </div>
+                <div class="tier-option">
+                  <div>
+                    <input
+                      type="radio"
+                      id="onetime25kg"
+                      name="weightTier"
+                      value="25kg-onetime"
+                      data-base-price="144.38"
+                      data-gst-inclusive-price="144.38"
+                    />
+                    <label
+                      for="onetime25kg"
+                      style="display: inline; margin-left: 10px"
+                    >
+                      <strong>25kg One Time Package - $144.38</strong><br />
+                      <small>$5.78 per kg (GST inclusive)</small>
+                    </label>
+                  </div>
+                </div>
+                <div class="tier-option">
+                  <div>
+                    <input
+                      type="radio"
+                      id="onetime30kg"
+                      name="weightTier"
+                      value="30kg-onetime"
+                      data-base-price="169.13"
+                      data-gst-inclusive-price="169.13"
+                    />
+                    <label
+                      for="onetime30kg"
+                      style="display: inline; margin-left: 10px"
+                    >
+                      <strong>30kg One Time Package - $169.13</strong><br />
+                      <small>$5.64 per kg (GST inclusive)</small>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Customization Options -->
+          <div class="form-section">
+            <h3>Customization Options</h3>
+            <div class="customization-grid">
+              <div class="customization-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="hangDry"
+                    name="customizations"
+                    value="hangDry"
+                    data-price="5.50"
+                    data-per="10kg"
+                  />
+                  Hang Dry Garments
+                </label>
+                <span>$5.50 per 10kgs (GST inclusive)</span>
+              </div>
+              <div class="customization-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="hotColdWash"
+                    name="customizations"
+                    value="hotColdWash"
+                    data-price="0"
+                  />
+                  Hot & Cold Wash
+                </label>
+                <span>Free</span>
+              </div>
+              <div class="customization-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="separateColors"
+                    name="customizations"
+                    value="separateColors"
+                    data-price="0"
+                  />
+                  Separate Colours and Whites
+                </label>
+                <span>Free</span>
+              </div>
+              <div class="customization-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="spotTreatment"
+                    name="customizations"
+                    value="spotTreatment"
+                    data-price="5.50"
+                    data-per="10kg"
+                  />
+                  Spot Treatment
+                </label>
+                <span>$5.50 per 10kgs (GST inclusive)</span>
+              </div>
+              <div class="customization-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="disinfectant"
+                    name="customizations"
+                    value="disinfectant"
+                    data-price="3.30"
+                    data-per="10kg"
+                  />
+                  Disinfectant
+                </label>
+                <span>$3.30 per 10kgs (GST inclusive)</span>
+              </div>
+              <div class="customization-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="bleach"
+                    name="customizations"
+                    value="bleach"
+                    data-price="3.30"
+                    data-per="10kg"
+                  />
+                  Bleach
+                </label>
+                <span>$3.30 per 10kgs (GST inclusive)</span>
+              </div>
+              <div class="customization-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="softener"
+                    name="customizations"
+                    value="softener"
+                    data-price="0"
+                  />
+                  Softener
+                </label>
+                <span>Free</span>
+              </div>
+              <div class="customization-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="vinegar"
+                    name="customizations"
+                    value="vinegar"
+                    data-price="0"
+                  />
+                  Vinegar
+                </label>
+                <span>Free</span>
+              </div>
+              <div class="customization-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="soaking"
+                    name="customizations"
+                    value="soaking"
+                    data-price="0"
+                  />
+                  Soaking
+                </label>
+                <span>Price Varies</span>
+              </div>
+              <div class="customization-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="detergent"
+                    name="customizations"
+                    value="detergent"
+                    data-price="0"
+                  />
+                  Detergent (all types)
+                </label>
+                <span>Free</span>
+              </div>
+            </div>
+          </div>
+          <!-- Price Calculation -->
+          <div class="price-breakdown">
+            <h3 style="margin-bottom: 15px">Price Breakdown</h3>
+            <div class="price-row">
+              <span id="basePriceLabel"
+                >Base subscription (GST inclusive):</span
+              >
+              <span id="basePrice">$0.00</span>
+            </div>
+            <div class="price-row" id="zonePriceRow">
+              <span>Zone fee (GST inclusive):</span>
+              <span id="zonePrice">$0.00</span>
+            </div>
+            <div class="price-row">
+              <span>Customizations (GST inclusive):</span>
+              <span id="customizationPrice">$0.00</span>
+            </div>
+            <div class="price-row total">
+              <span>Total (GST inclusive):</span>
+              <span id="totalPrice">$0.00</span>
+            </div>
+            <div style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8">
+              <em>GST (10%) is included in all prices above</em>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Book Weekly Subscription
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Pickup and Delivery Schedule based on your exact requirements
+      const pickupSchedule = {
+        // Mon/Wed/Fri 8am-11am suburbs
+        "Mona Vale": "Mon/Wed/Fri: 8am-11am",
+        Warriewood: "Mon/Wed/Fri: 8am-11am",
+        Narrabeen: "Mon/Wed/Fri: 8am-11am",
+        "North Narrabeen": "Mon/Wed/Fri: 8am-11am",
+        Newport: "Mon/Wed/Fri: 8am-11am",
+        Bayview: "Mon/Wed/Fri: 8am-11am",
+        Ingleside: "Mon/Wed/Fri: 8am-11am",
+        Belrose: "Mon/Wed/Fri: 8am-11am",
+        "Palm Beach": "Mon/Wed/Fri: 8am-11am",
+        Avalon: "Mon/Wed/Fri: 8am-11am",
+        Bilgola: "Mon/Wed/Fri: 8am-11am",
+        "Church Point": "Mon/Wed/Fri: 8am-11am",
+        "Terrey Hills": "Mon/Wed/Fri: 8am-11am",
+        "Duffys Forest": "Mon/Wed/Fri: 8am-11am",
+        // Mon/Wed/Fri 11am-2pm suburbs
+        "Elanora Heights": "Mon/Wed/Fri: 11am-2pm",
+        Cromer: "Mon/Wed/Fri: 11am-2pm",
+        Collaroy: "Mon/Wed/Fri: 11am-2pm",
+        "Dee Why": "Mon/Wed/Fri: 11am-2pm",
+        Narraweena: "Mon/Wed/Fri: 11am-2pm",
+        "Balgowlah Heights": "Mon/Wed/Fri: 11am-2pm",
+        Balgowlah: "Mon/Wed/Fri: 11am-2pm",
+        Brookvale: "Mon/Wed/Fri: 11am-2pm",
+        "Manly Vale": "Mon/Wed/Fri: 11am-2pm",
+        Manly: "Mon/Wed/Fri: 11am-2pm",
+        "North Manly": "Mon/Wed/Fri: 11am-2pm",
+        Fairlight: "Mon/Wed/Fri: 11am-2pm",
+        Freshwater: "Mon/Wed/Fri: 11am-2pm",
+        Queenscliff: "Mon/Wed/Fri: 11am-2pm",
+        "North Curl Curl": "Mon/Wed/Fri: 11am-2pm",
+        "Curl Curl": "Mon/Wed/Fri: 11am-2pm",
+        "North Balgowlah": "Mon/Wed/Fri: 11am-2pm",
+        Clontarf: "Mon/Wed/Fri: 11am-2pm",
+        Seaforth: "Mon/Wed/Fri: 11am-2pm",
+        "Allambie Heights": "Mon/Wed/Fri: 11am-2pm",
+        "Beacon Hill": "Mon/Wed/Fri: 11am-2pm",
+        // Tues/Thurs/Fri 8am-11am suburbs
+        "Frenchs Forest": "Tues/Thurs/Fri: 8am-11am",
+        Davidson: "Tues/Thurs/Fri: 8am-11am",
+        "Killarney Heights": "Tues/Thurs/Fri: 8am-11am",
+        Forestville: "Tues/Thurs/Fri: 8am-11am",
+        "St Ives Chase": "Tues/Thurs/Fri: 8am-11am",
+        "St Ives": "Tues/Thurs/Fri: 8am-11am",
+        Gordon: "Tues/Thurs/Fri: 8am-11am",
+        Pymble: "Tues/Thurs/Fri: 8am-11am",
+        "East Killara": "Tues/Thurs/Fri: 8am-11am",
+        "East Lindfield": "Tues/Thurs/Fri: 8am-11am",
+        Lindfield: "Tues/Thurs/Fri: 8am-11am",
+        Killara: "Tues/Thurs/Fri: 8am-11am",
+        "Roseville Chase": "Tues/Thurs/Fri: 8am-11am",
+        Roseville: "Tues/Thurs/Fri: 8am-11am",
+        "Castle Cove": "Tues/Thurs/Fri: 8am-11am",
+        // Tues/Thurs/Fri 11am-2pm suburbs
+        Chatswood: "Tues/Thurs/Fri: 11am-2pm",
+        "Chatswood West": "Tues/Thurs/Fri: 11am-2pm",
+        "North Willoughby": "Tues/Thurs/Fri: 11am-2pm",
+        "Willoughby East": "Tues/Thurs/Fri: 11am-2pm",
+        Willoughby: "Tues/Thurs/Fri: 11am-2pm",
+        Castlecrag: "Tues/Thurs/Fri: 11am-2pm",
+        "Middle Cove": "Tues/Thurs/Fri: 11am-2pm",
+        Artarmon: "Tues/Thurs/Fri: 11am-2pm",
+        "Crows Nest": "Tues/Thurs/Fri: 11am-2pm",
+        "North Sydney": "Tues/Thurs/Fri: 11am-2pm",
+        "St Leonards": "Tues/Thurs/Fri: 11am-2pm",
+        Kirribilli: "Tues/Thurs/Fri: 11am-2pm",
+        Wollstonecraft: "Tues/Thurs/Fri: 11am-2pm",
+        "McMahons Point": "Tues/Thurs/Fri: 11am-2pm",
+        Waverton: "Tues/Thurs/Fri: 11am-2pm",
+        "Milsons Point": "Tues/Thurs/Fri: 11am-2pm",
+        Northbridge: "Tues/Thurs/Fri: 11am-2pm",
+        Cammeray: "Tues/Thurs/Fri: 11am-2pm",
+        Naremburn: "Tues/Thurs/Fri: 11am-2pm",
+        "Neutral Bay": "Tues/Thurs/Fri: 11am-2pm",
+        Cremorne: "Tues/Thurs/Fri: 11am-2pm",
+        Mosman: "Tues/Thurs/Fri: 11am-2pm",
+        "Cremorne Point": "Tues/Thurs/Fri: 11am-2pm",
+        "Kurraba Point": "Tues/Thurs/Fri: 11am-2pm",
+        "Lavender Bay": "Tues/Thurs/Fri: 11am-2pm",
+        // Oxford Falls not in your schedule, assigning to nearest group
+        "Oxford Falls": "Tues/Thurs/Fri: 8am-11am",
+      };
+
+      // Zone pricing with GST included - same for both subscription types
+      const zonePricingGSTInclusive = {
+        red: 27.49, // $24.99 + 10% GST
+        blue: 16.49, // $14.99 + 10% GST
+        green: 0,
+      };
+
+      let currentZone = "";
+      let currentWeight = "";
+      let currentSubscriptionType = "weekly"; // Default to weekly
+
+      // Handle subscription type selection
+      function handleSubscriptionTypeChange() {
+        const selectedType = document.querySelector(
+          'input[name="subscriptionType"]:checked'
+        ).value;
+        currentSubscriptionType = selectedType;
+
+        const weeklyPackages = document.getElementById("weeklyPackages");
+        const oneTimePackages = document.getElementById("oneTimePackages");
+        const submitBtn = document.getElementById("submitBtn");
+        const basePriceLabel = document.getElementById("basePriceLabel");
+
+        // Clear any previously selected weight tier
+        document
+          .querySelectorAll('input[name="weightTier"]')
+          .forEach((radio) => {
+            radio.checked = false;
+          });
+
+        if (selectedType === "weekly") {
+          // Show weekly packages, hide one-time
+          weeklyPackages.classList.remove("hidden");
+          oneTimePackages.classList.add("hidden");
+          submitBtn.textContent = "Book Weekly Subscription";
+          basePriceLabel.textContent = "Base subscription (GST inclusive):";
+        } else {
+          // Show one-time packages, hide weekly
+          weeklyPackages.classList.add("hidden");
+          oneTimePackages.classList.remove("hidden");
+          submitBtn.textContent = "Book One Time Service";
+          basePriceLabel.textContent = "Base package (GST inclusive):";
+        }
+
+        // Reset price calculation
+        updatePriceCalculation();
+      }
+
+      // Update price calculation
+      function updatePriceCalculation() {
+        let basePrice = 0;
+        let zonePrice = 0;
+        let customizationPrice = 0;
+
+        // Get base price from selected weight tier (GST inclusive)
+        const selectedWeight = document.querySelector(
+          'input[name="weightTier"]:checked'
+        );
+        if (selectedWeight) {
+          currentWeight = selectedWeight.value;
+          basePrice = parseFloat(
+            selectedWeight.getAttribute("data-gst-inclusive-price")
+          );
+        }
+
+        // Get zone price (GST inclusive) - same for both subscription types
+        if (currentZone && zonePricingGSTInclusive[currentZone] !== undefined) {
+          zonePrice = zonePricingGSTInclusive[currentZone];
+        }
+
+        // Calculate customization price (prices already include GST)
+        const selectedCustomizations = document.querySelectorAll(
+          'input[name="customizations"]:checked'
+        );
+        selectedCustomizations.forEach((checkbox) => {
+          const price = parseFloat(checkbox.getAttribute("data-price"));
+          const per = checkbox.getAttribute("data-per");
+          if (per === "10kg" && currentWeight) {
+            // Calculate per 10kg blocks (price already includes GST)
+            const weight = parseInt(currentWeight);
+            const blocks = Math.ceil(weight / 10);
+            customizationPrice += price * blocks;
+          } else if (price > 0) {
+            customizationPrice += price;
+          }
+        });
+
+        // Calculate total (all prices already include GST)
+        const total = basePrice + zonePrice + customizationPrice;
+
+        // Update display with appropriate labels
+        const priceFrequency =
+          currentSubscriptionType === "weekly" ? "/week" : "";
+        document.getElementById(
+          "basePrice"
+        ).textContent = `$${basePrice.toFixed(2)}${priceFrequency}`;
+        document.getElementById(
+          "zonePrice"
+        ).textContent = `$${zonePrice.toFixed(2)}${priceFrequency}`;
+        document.getElementById(
+          "customizationPrice"
+        ).textContent = `$${customizationPrice.toFixed(2)}${priceFrequency}`;
+        document.getElementById("totalPrice").textContent = `$${total.toFixed(
+          2
+        )}${priceFrequency}`;
+      }
+
+      // Handle suburb selection
+      document.getElementById("suburb").addEventListener("change", function () {
+        const selectedOption = this.options[this.selectedIndex];
+        if (selectedOption.value) {
+          currentZone = selectedOption.getAttribute("data-zone");
+          // Update pickup schedule
+          const schedule = pickupSchedule[selectedOption.value];
+          const scheduleField = document.getElementById("pickupSchedule");
+          if (schedule) {
+            scheduleField.value = schedule;
+          } else {
+            scheduleField.value = "Schedule not available - Please contact us";
+          }
+          updatePriceCalculation();
+        } else {
+          // Clear schedule if no suburb selected
+          document.getElementById("pickupSchedule").value = "";
+          currentZone = "";
+          updatePriceCalculation();
+        }
+      });
+
+      // Handle subscription type selection
+      document
+        .querySelectorAll('input[name="subscriptionType"]')
+        .forEach((radio) => {
+          radio.addEventListener("change", handleSubscriptionTypeChange);
+        });
+
+      // Handle weight tier selection
+      document.addEventListener("change", function (e) {
+        if (e.target.name === "weightTier") {
+          updatePriceCalculation();
+        }
+      });
+
+      // Handle customization selection
+      document
+        .querySelectorAll('input[name="customizations"]')
+        .forEach((checkbox) => {
+          checkbox.addEventListener("change", updatePriceCalculation);
+        });
+
+      // Handle subscription option visual selection
+      document.querySelectorAll(".subscription-option").forEach((option) => {
+        option.addEventListener("click", function () {
+          // Remove selected class from all options
+          document.querySelectorAll(".subscription-option").forEach((opt) => {
+            opt.classList.remove("selected");
+          });
+          // Add selected class to clicked option
+          this.classList.add("selected");
+          // Trigger the radio button
+          const radio = this.querySelector('input[type="radio"]');
+          if (radio) {
+            radio.checked = true;
+            handleSubscriptionTypeChange();
+          }
+        });
+      });
+
+      // Form submission
+      document
+        .getElementById("bookingForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Collect form data
+          const formData = new FormData(this);
+          const data = {};
+          for (let [key, value] of formData.entries()) {
+            if (data[key]) {
+              if (Array.isArray(data[key])) {
+                data[key].push(value);
+              } else {
+                data[key] = [data[key], value];
+              }
+            } else {
+              data[key] = value;
+            }
+          }
+
+          // Add calculated prices
+          data.calculatedPrices = {
+            subscriptionType: currentSubscriptionType,
+            basePrice: document.getElementById("basePrice").textContent,
+            zonePrice: document.getElementById("zonePrice").textContent,
+            customizationPrice:
+              document.getElementById("customizationPrice").textContent,
+            totalPrice: document.getElementById("totalPrice").textContent,
+            zone: currentZone,
+            note: "All prices include GST (10%)",
+          };
+
+          console.log("Form Data:", data);
+          alert("Form submitted! Check console for data structure.");
+        });
+
+      // Initialize the form with default weekly subscription
+      document.addEventListener("DOMContentLoaded", function () {
+        // Set initial state
+        handleSubscriptionTypeChange();
+      });
+    </script>
+  </body>
+</html>
